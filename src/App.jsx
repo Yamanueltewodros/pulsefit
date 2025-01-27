@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Workouts from './pages/Workouts.jsx'
+import WorkoutDetail from './pages/WorkoutDetail.jsx'
 import Goals from './pages/Goals.jsx'
 import Calendar from './pages/Calendar.jsx'
 import Login from './pages/Login.jsx'
@@ -14,6 +15,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/workouts" element={<Workouts />} />
+        <Route path="/workouts/:id" element={<WorkoutDetail />} />
         <Route path="/goals" element={<Goals />} />
         <Route path="/calendar" element={<Calendar />} />
         <Route path="/login" element={<Login />} />

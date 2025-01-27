@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function WorkoutTable({ workouts }) {
   return (
     <table className="data-table">
@@ -14,7 +16,7 @@ function WorkoutTable({ workouts }) {
         {workouts.map((w) => (
           <tr key={w.id}>
             <td>{w.date}</td>
-            <td>{w.name}</td>
+            <td><Link to={'/workouts/' + w.id}>{w.name}</Link></td>
             <td>
               <span className={'badge badge-' + w.type.toLowerCase()}>{w.type}</span>
             </td>
