@@ -164,3 +164,42 @@ body {
   border-radius: 8px;
   background: #fff;
 }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.secondary-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #dcdfe4;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.workout-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.workout-form input,
+.workout-form select {
+  padding: 8px 10px;
+  border: 1px solid #dcdfe4;
+  border-radius: 6px;
+}
+
+.workout-form button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2f9e44;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}

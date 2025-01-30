@@ -1,14 +1,17 @@
 import { useState, useMemo } from 'react'
-import { workouts } from '../data/workouts.js'
+import { useWorkouts } from '../context/WorkoutContext.jsx'
 import WorkoutTable from '../components/WorkoutTable.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import FilterBar from '../components/FilterBar.jsx'
-
-const types = [...new Set(workouts.map((w) => w.type))]
+import WorkoutForm from '../components/WorkoutForm.jsx'
 
 function Workouts() {
+  const { workouts, addWorkout } = useWorkouts()
   const [query, setQuery] = useState('')
   const [type, setType] = useState('')
+  const [showForm, setShowForm] = useState(false)
+
+  const types = useMemo(() => [...new Set(workouts.map((w) => w.type))], [workouts])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -17,11 +20,17 @@ function Workouts() {
       const matchesType = !type || w.type === type
       return matchesQuery && matchesType
     })
-  }, [query, type])
+  }, [workouts, query, type])
 
   return (
     <div>
-      <h1>Workouts</h1>
+      <div className="page-header">
+        <h1>Workouts</h1>
+        <button className="secondary-button" onClick={() => setShowForm((v) => !v)}>
+          {showForm ? 'Cancel' : 'Log workout'}
+        </button>
+      </div>
+      {showForm && <WorkoutForm onAdd={(w) => { addWorkout(w); setShowForm(false) }} />}
       <div className="toolbar">
         <SearchBar value={query} onChange={setQuery} />
         <FilterBar type={type} onTypeChange={setType} types={types} />
