@@ -203,3 +203,13 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
+
+.line-chart {
+  width: 100%;
+  max-width: 500px;
+  height: 160px;
+  background: #fff;
+  border-radius: 10px;
+  margin-top: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}

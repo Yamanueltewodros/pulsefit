@@ -4,6 +4,7 @@ const navItems = [
   { label: 'Dashboard', icon: '🏠', to: '/' },
   { label: 'Workouts', icon: '💪', to: '/workouts' },
   { label: 'Goals', icon: '🎯', to: '/goals' },
+  { label: 'Progress', icon: '📈', to: '/progress' },
   { label: 'Calendar', icon: '📅', to: '/calendar' },
 ]
 
