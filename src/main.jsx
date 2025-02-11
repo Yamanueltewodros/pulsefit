@@ -4,16 +4,19 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { WorkoutProvider } from './context/WorkoutContext.jsx'
 import { MeasurementProvider } from './context/MeasurementContext.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <WorkoutProvider>
-        <MeasurementProvider>
-          <App />
-        </MeasurementProvider>
-      </WorkoutProvider>
+      <AuthProvider>
+        <WorkoutProvider>
+          <MeasurementProvider>
+            <App />
+          </MeasurementProvider>
+        </WorkoutProvider>
+      </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>
 )
