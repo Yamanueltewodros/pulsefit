@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Workouts from './pages/Workouts.jsx'
 import WorkoutDetail from './pages/WorkoutDetail.jsx'
@@ -13,20 +14,29 @@ import NotFound from './pages/NotFound.jsx'
 
 function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/workouts" element={<Workouts />} />
-        <Route path="/workouts/:id" element={<WorkoutDetail />} />
-        <Route path="/exercises" element={<ExerciseLibrary />} />
-        <Route path="/progress" element={<Progress />} />
-        <Route path="/goals" element={<Goals />} />
-        <Route path="/calendar" element={<Calendar />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Layout>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route
+        path="/*"
+        element={
+          <ProtectedRoute>
+            <Layout>
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/workouts" element={<Workouts />} />
+                <Route path="/workouts/:id" element={<WorkoutDetail />} />
+                <Route path="/exercises" element={<ExerciseLibrary />} />
+                <Route path="/progress" element={<Progress />} />
+                <Route path="/goals" element={<Goals />} />
+                <Route path="/calendar" element={<Calendar />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
   )
 }
 
