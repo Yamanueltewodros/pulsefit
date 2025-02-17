@@ -5,17 +5,20 @@ import App from './App.jsx'
 import { WorkoutProvider } from './context/WorkoutContext.jsx'
 import { MeasurementProvider } from './context/MeasurementContext.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
+import { GoalProvider } from './context/GoalContext.jsx'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <WorkoutProvider>
-          <MeasurementProvider>
-            <App />
-          </MeasurementProvider>
-        </WorkoutProvider>
+        <GoalProvider>
+          <WorkoutProvider>
+            <MeasurementProvider>
+              <App />
+            </MeasurementProvider>
+          </WorkoutProvider>
+        </GoalProvider>
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>
