@@ -281,3 +281,25 @@ body {
   padding: 18px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
+
+.progress-bar-track {
+  position: relative;
+  background: #e9ecef;
+  border-radius: 999px;
+  height: 18px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background: #2f9e44;
+  height: 100%;
+}
+
+.progress-bar-label {
+  position: absolute;
+  right: 8px;
+  top: 1px;
+  font-size: 0.7rem;
+  color: #1a1a1a;
+}
