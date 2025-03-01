@@ -349,3 +349,12 @@ body {
   padding: 2px 4px;
   font-size: 0.65rem;
 }
+
+.streak-badge {
+  background: #fff3e0;
+  color: #b45309;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
