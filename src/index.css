@@ -358,3 +358,75 @@ body {
   font-weight: 600;
   font-size: 0.85rem;
 }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.notification-bell {
+  position: relative;
+}
+
+.bell-button {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.bell-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: #e03131;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  padding: 1px 5px;
+}
+
+.notification-dropdown {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  width: 260px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.notification-header button {
+  background: none;
+  border: none;
+  color: #2f9e44;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.notification-item {
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  border-bottom: 1px solid #f4f5f7;
+  color: #4b5563;
+}
+
+.notification-item.unread {
+  background: #eafbea;
+  color: #1a1a1a;
+  font-weight: 500;
+}
