@@ -4,11 +4,15 @@ import WorkoutTable from '../components/WorkoutTable.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import FilterBar from '../components/FilterBar.jsx'
 import WorkoutForm from '../components/WorkoutForm.jsx'
+import Pagination from '../components/Pagination.jsx'
+
+const PAGE_SIZE = 4
 
 function Workouts() {
   const { workouts, addWorkout } = useWorkouts()
   const [query, setQuery] = useState('')
   const [type, setType] = useState('')
+  const [page, setPage] = useState(1)
   const [showForm, setShowForm] = useState(false)
 
   const types = useMemo(() => [...new Set(workouts.map((w) => w.type))], [workouts])
@@ -22,6 +26,16 @@ function Workouts() {
     })
   }, [workouts, query, type])
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const paged = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+
+  function updateFilter(setter) {
+    return (value) => {
+      setter(value)
+      setPage(1)
+    }
+  }
+
   return (
     <div>
       <div className="page-header">
@@ -32,10 +46,11 @@ function Workouts() {
       </div>
       {showForm && <WorkoutForm onAdd={(w) => { addWorkout(w); setShowForm(false) }} />}
       <div className="toolbar">
-        <SearchBar value={query} onChange={setQuery} />
-        <FilterBar type={type} onTypeChange={setType} types={types} />
+        <SearchBar value={query} onChange={updateFilter(setQuery)} />
+        <FilterBar type={type} onTypeChange={updateFilter(setType)} types={types} />
       </div>
-      <WorkoutTable workouts={filtered} />
+      <WorkoutTable workouts={paged} />
+      <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
     </div>
   )
 }
