@@ -458,3 +458,14 @@ body {
   border: 1px solid #dcdfe4;
   border-radius: 8px;
 }
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-error {
+  color: #c0392b;
+  font-size: 0.75rem;
+}
