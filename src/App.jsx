@@ -7,6 +7,7 @@ import WorkoutDetail from './pages/WorkoutDetail.jsx'
 import ExerciseLibrary from './pages/ExerciseLibrary.jsx'
 import Progress from './pages/Progress.jsx'
 import Templates from './pages/Templates.jsx'
+import Nutrition from './pages/Nutrition.jsx'
 import Goals from './pages/Goals.jsx'
 import Calendar from './pages/Calendar.jsx'
 import Login from './pages/Login.jsx'
@@ -30,6 +31,7 @@ function App() {
                 <Route path="/exercises" element={<ExerciseLibrary />} />
                 <Route path="/progress" element={<Progress />} />
                 <Route path="/templates" element={<Templates />} />
+                <Route path="/nutrition" element={<Nutrition />} />
                 <Route path="/goals" element={<Goals />} />
                 <Route path="/calendar" element={<Calendar />} />
                 <Route path="*" element={<NotFound />} />

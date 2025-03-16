@@ -6,6 +6,7 @@ import { WorkoutProvider } from './context/WorkoutContext.jsx'
 import { MeasurementProvider } from './context/MeasurementContext.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { GoalProvider } from './context/GoalContext.jsx'
+import { NutritionProvider } from './context/NutritionContext.jsx'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -15,7 +16,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <GoalProvider>
           <WorkoutProvider>
             <MeasurementProvider>
-              <App />
+              <NutritionProvider>
+                <App />
+              </NutritionProvider>
             </MeasurementProvider>
           </WorkoutProvider>
         </GoalProvider>
