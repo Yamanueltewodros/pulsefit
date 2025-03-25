@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useWorkouts } from '../context/WorkoutContext.jsx'
 import WorkoutTable from '../components/WorkoutTable.jsx'
 import SearchBar from '../components/SearchBar.jsx'
@@ -6,16 +6,23 @@ import FilterBar from '../components/FilterBar.jsx'
 import WorkoutForm from '../components/WorkoutForm.jsx'
 import Pagination from '../components/Pagination.jsx'
 import SortSelect from '../components/SortSelect.jsx'
+import Skeleton from '../components/Skeleton.jsx'
 
 const PAGE_SIZE = 4
 
 function Workouts() {
   const { workouts, addWorkout } = useWorkouts()
+  const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [type, setType] = useState('')
   const [sort, setSort] = useState('')
   const [page, setPage] = useState(1)
   const [showForm, setShowForm] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 400)
+    return () => clearTimeout(timer)
+  }, [])
 
   const types = useMemo(() => [...new Set(workouts.map((w) => w.type))], [workouts])
 
@@ -59,8 +66,14 @@ function Workouts() {
         <FilterBar type={type} onTypeChange={updateFilter(setType)} types={types} />
         <SortSelect value={sort} onChange={updateFilter(setSort)} />
       </div>
-      <WorkoutTable workouts={paged} />
-      <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+      {loading ? (
+        <Skeleton rows={4} />
+      ) : (
+        <>
+          <WorkoutTable workouts={paged} />
+          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+        </>
+      )}
     </div>
   )
 }
