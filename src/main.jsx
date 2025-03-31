@@ -7,6 +7,7 @@ import { MeasurementProvider } from './context/MeasurementContext.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { GoalProvider } from './context/GoalContext.jsx'
 import { NutritionProvider } from './context/NutritionContext.jsx'
+import { ThemeProvider } from './context/ThemeContext.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import './index.css'
 
@@ -14,17 +15,19 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
-        <AuthProvider>
-          <GoalProvider>
-            <WorkoutProvider>
-              <MeasurementProvider>
-                <NutritionProvider>
-                  <App />
-                </NutritionProvider>
-              </MeasurementProvider>
-            </WorkoutProvider>
-          </GoalProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <GoalProvider>
+              <WorkoutProvider>
+                <MeasurementProvider>
+                  <NutritionProvider>
+                    <App />
+                  </NutritionProvider>
+                </MeasurementProvider>
+              </WorkoutProvider>
+            </GoalProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </BrowserRouter>
     </ErrorBoundary>
   </React.StrictMode>

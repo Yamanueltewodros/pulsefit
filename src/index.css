@@ -505,3 +505,41 @@ body {
   0% { background-position: 100% 50%; }
   100% { background-position: 0 50%; }
 }
+
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+body[data-theme='dark'] {
+  background: #12181a;
+  color: #e6ebe9;
+}
+
+body[data-theme='dark'] .topbar,
+body[data-theme='dark'] .stat-card,
+body[data-theme='dark'] .goal-card,
+body[data-theme='dark'] .data-table,
+body[data-theme='dark'] .auth-card,
+body[data-theme='dark'] .calendar-cell,
+body[data-theme='dark'] .notification-dropdown {
+  background: #1c2426;
+  color: #e6ebe9;
+  border-color: #2c3638;
+}
+
+body[data-theme='dark'] .sidebar {
+  background: #0d1213;
+}
+
+body[data-theme='dark'] .data-table th {
+  background: #232d2f;
+  color: #9fb0ac;
+}
+
+body[data-theme='dark'] .data-table th,
+body[data-theme='dark'] .data-table td {
+  border-bottom-color: #2c3638;
+}
