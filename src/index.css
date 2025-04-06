@@ -543,3 +543,34 @@ body[data-theme='dark'] .data-table th,
 body[data-theme='dark'] .data-table td {
   border-bottom-color: #2c3638;
 }
+
+.visually-hidden {
+  position: relative;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #2f9e44;
+  color: #fff;
+  padding: 8px 14px;
+  z-index: 100;
+  border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.layout-content:focus {
+  outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #2f9e44;
+  outline-offset: 2px;
+}
